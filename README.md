@@ -27,13 +27,16 @@ Feature request / ClickUp task
  1. Enrich      → business + technical context          (/write-user-story)
         │
         ▼
- 2. Propose     → proposal.md · design.md · specs/ · tasks.md   (/opsx:propose)
+ 2. Propose     → proposal.md · design.md · specs/ · tasks.md   (/openspec-propose)
         │
         ▼
- 3. Apply       → implement tasks against the spec       (/opsx:apply)
+ 3. Apply       → implement tasks against the spec       (/openspec-apply-change)
         │
         ▼
- 4. Archive     → merge spec deltas into openspec/specs/discovery/  (/opsx:archive)
+ 4. Verify      → check the code against specs, tasks and design  (/openspec-verify-change)
+        │
+        ▼
+ 5. Archive     → merge spec deltas into openspec/specs/discovery/  (/openspec-archive-change)
 ```
 
 - **Living specs** — `openspec/specs/discovery/` (workspace) holds one specification per capability
@@ -45,8 +48,9 @@ Feature request / ClickUp task
 - **Spec first, then code** — a pull request implements tasks from an approved change; reviewers
   check the code against the spec's scenarios.
 - **AI-assisted** — the agent context (`CLAUDE.md`), the `android-developer` skill,
-  the OpenSpec skills and the `/opsx:*` commands all live in the workspace root, and load the
-  project standards before writing any code.
+  and the OpenSpec skills (`/openspec-*`) all live in the workspace root, and load the
+  project standards before writing any code. `engineering/ai/agent-workflow.md` (workspace)
+  says who runs each step.
 
 Validate a change with `openspec validate <change>` from the workspace root.
 
